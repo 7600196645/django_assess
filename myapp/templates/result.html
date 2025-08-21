@@ -1,0 +1,68 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+
+{% block content %}
+<div class="container">
+  <div id="result_row" class="row mt-5 justify-content-between">
+    <!-- SEARCH COLUMN -->
+    <div class="col-12">
+      <form method="get" action="{% url 'result' %}">
+        <div class="row justify-content-center align-items-center g-3 mb-4">
+    
+          <div class="col-md-3">
+            <label for="studentId" class="form-label">Student ID</label>
+            <input type="text" name="student_id" id="studentId" class="form-control" placeholder="Enter Student ID">
+          </div>
+
+          <div class="col-md-3">
+            <label for="semester" class="form-label">Semester</label>
+            <input type="text" name="semester" id="semester" class="form-control" placeholder="Enter Semester">
+          </div>
+
+          <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Search</button>
+          </div>
+
+        </div>
+      </form>
+
+    </div>
+    <!-- RESULT TABLE COLUMN -->
+    {% if student %}
+    <div class="col-12">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th scope="col">#</th>
+            <th scope="col">First</th>
+            <th scope="col">Last</th>
+            <th scope="col">Handle</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">1</th>
+            <td>Mark</td>
+            <td>Otto</td>
+            <td>@mdo</td>
+          </tr>
+          <tr>
+            <th scope="row">2</th>
+            <td>Jacob</td>
+            <td>Thornton</td>
+            <td>@fat</td>
+          </tr>
+          <tr>
+            <th scope="row">3</th>
+            <td colspan="2">Larry the Bird</td>
+            <td>@twitter</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
